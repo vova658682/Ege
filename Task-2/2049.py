@@ -1,0 +1,11 @@
+from itertools import product,permutations
+def f(x,y,z,w):
+    return (x and not z and not w) or (x and not z and y )
+for x1,x2,x3,x4,x5,x6,x7 in product([0,1] , repeat = 7):
+    tb = [(1,x1,x2,x3),
+          (0,x4,1,x5),
+          (x6,x7,0,0)]
+    if len(set(tb)) == len(tb):
+       for p in permutations('wxyz'):
+           if [f(**dict(zip(p,t))) for t in tb] == [1,1,1]:
+               print(*p,sep = '')
